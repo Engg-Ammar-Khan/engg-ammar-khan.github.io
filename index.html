@@ -114,7 +114,7 @@ input[type=range]{width:100%;accent-color:var(--hot);height:28px}
 #langs .text-sm{color:#f5f5f4}
 #langs .mono{color:#ffb766!important}
 @media (prefers-reduced-motion:reduce){#skcard .chip.sk .dot{animation:none;opacity:1}}
-</style>
+.school{color:#ffb766;font-weight:600}</style>
 </head>
 <body class="grid-bg">
 <div id="bgfx" aria-hidden="true">
@@ -470,7 +470,7 @@ const COURSES=[
 const BE_COURSES={en:["Metal working processes","Materials engineering","Operations research","Instrumentation & control","Automation","Data science (Python)","Design of experiments"],fr:["Procédés de mise en forme","Génie des matériaux","Recherche opérationnelle","Instrumentation et contrôle","Automatisme","Data science (Python)","Plans d'expériences"]};
 const CATS=["all","mach","surf","mat"];
 const P=[
-{id:"superfin",did:{en:"With my team, I compared two coatings, laser cladding and cold spray, after finish turning and after belt finishing. I measured every surface with a confocal and a focus-variation microscope and processed the topographies in MountainsMap following ISO 25178.",fr:"Avec mon équipe, j'ai comparé deux revêtements, rechargement laser et cold spray, après tournage de finition puis après toilage. J'ai mesuré chaque surface au microscope confocal et à variation focale, puis traité les topographies sous MountainsMap selon l'ISO 25178."},conf:1,cat:"surf",cover:"sf-cover.svg",org:"LTDS · Centrale Lyon – ENISE",year:"Jan 2026",lab:null,img:"",embed:"",dash:"",kc:[{en:"ISO 25178",fr:"ISO 25178"},{en:"Confocal · focus variation",fr:"Confocal · variation focale"}],
+{id:"superfin",did:{en:"With my team, I compared two coatings, laser cladding and cold spray, after finish turning and after belt finishing. I measured every surface with a confocal and a focus-variation microscope and processed the topographies in MountainsMap following ISO 25178.",fr:"Avec mon équipe, j'ai comparé deux revêtements, rechargement laser et cold spray, après tournage de finition puis après toilage. J'ai mesuré chaque surface au microscope confocal et à variation focale, puis traité les topographies sous MountainsMap selon l'ISO 25178."},conf:1,cat:"surf",cover:"sf-anim.jpg",cvid:"sf-anim.mp4",org:"LTDS · Centrale Lyon – ENISE",year:"Jan 2026",lab:null,img:"",embed:"",dash:"",kc:[{en:"ISO 25178",fr:"ISO 25178"},{en:"Confocal · focus variation",fr:"Confocal · variation focale"}],
  title:{en:"Superfinishing of functional surfaces — coatings measured by two microscopes",fr:"Superfinition de surfaces fonctionnelles — revêtements mesurés par deux microscopes"},
  sum:{en:"Laser-cladded and cold-sprayed coatings, finish-turned then belt-finished, and characterised with confocal and focus-variation microscopy following ISO 25178.",fr:"Revêtements par rechargement laser et cold spray, tournés puis toilés, caractérisés en microscopie confocale et à variation focale selon l'ISO 25178."},
  tools:["Confocal microscopy","Focus variation","MountainsMap","ISO 25178-2","Abbott–Firestone (Sk)"],
@@ -478,7 +478,7 @@ const P=[
  act:{en:["Finish turning of the coated parts, followed by belt finishing.","Surface measurements with a confocal microscope and a focus-variation microscope.","Topography processing in MountainsMap: filling non-measured points, form removal, ISO 25178 filtering and areal parameters."],fr:["Tournage de finition des pièces revêtues, puis toilage.","Mesures de surface au microscope confocal et au microscope à variation focale.","Traitement des topographies sous MountainsMap : rebouchage des points non mesurés, suppression de la forme, filtrage ISO 25178 et paramètres surfaciques."]},
  res:{en:[],fr:[]}},
 
-{id:"toolwear",did:{en:"In a team of three, I rough-turned gray cast iron dry with a coated carbide insert. After each pass I measured flank wear under a binocular microscope and read the cutting power, then used these data to assess tool life and check the tool–material pair.",fr:"En équipe de trois, j'ai réalisé l'ébauche à sec d'une fonte grise avec une plaquette carbure revêtue. Après chaque passe, j'ai mesuré l'usure en dépouille au microscope binoculaire et relevé la puissance de coupe, puis exploité ces données pour évaluer la durée de vie de l'outil et vérifier le couple outil–matière."},conf:1,cat:"mach",cover:"tw-cover.svg",org:"ENISE · Centrale Lyon",year:"2025–26",lab:null,img:"",embed:"",dash:"",
+{id:"toolwear",did:{en:"In a team of three, I rough-turned gray cast iron dry with a coated carbide insert. After each pass I measured flank wear under a binocular microscope and read the cutting power, then used these data to assess tool life and check the tool–material pair.",fr:"En équipe de trois, j'ai réalisé l'ébauche à sec d'une fonte grise avec une plaquette carbure revêtue. Après chaque passe, j'ai mesuré l'usure en dépouille au microscope binoculaire et relevé la puissance de coupe, puis exploité ces données pour évaluer la durée de vie de l'outil et vérifier le couple outil–matière."},conf:1,cat:"mach",cover:"tw-anim.jpg",cvid:"tw-anim.mp4",org:"ENISE · Centrale Lyon",year:"2025–26",lab:null,img:"",embed:"",dash:"",
  kc:[{en:"ISO 3685 flank wear",fr:"Usure en dépouille ISO 3685"}],
  title:{en:"Tool wear & tool life in dry turning of gray cast iron",fr:"Usure et durée de vie d'outil en tournage à sec de fonte grise"},
  sum:{en:"Roughing passes with a coated carbide insert: flank wear tracked under the microscope, power measured each pass, working domain of the tool–material pair validated.",fr:"Passes d'ébauche avec une plaquette carbure revêtue : usure en dépouille suivie au microscope, puissance mesurée à chaque passe, domaine de fonctionnement du couple outil–matière validé."},
@@ -760,7 +760,7 @@ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll(".reveal").forEach(el=>rio.observe(el));
 
 /* ---------------- EVENTS ---------------- */
-document.addEventListener("click",e=>{const f=e.target.closest("[data-c]");if(f){cat=f.dataset.c;renderFilters();renderGrid();return}
+document.addEventListener("click",e=>{const f=e.target.closest("[data-c]");if(f){cat=f.dataset.c;renderFilters();renderGrid();hlSchools();return}
  const o=e.target.closest("[data-open]");if(o){e.preventDefault();renderModal(o.dataset.open);if(!dlg.open)dlg.showModal();return}
  const sk=e.target.closest("[data-sk]");if(sk){const on=sk.getAttribute("aria-pressed")!=="true";document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed","false"));const tip=$("#sk-tip");if(!on){tip.hidden=true;return}
   sk.setAttribute("aria-pressed","true");let it;SK.forEach(g=>g.s.forEach(x=>{if(x.n===sk.dataset.sk)it=x}));tip.textContent=(L==="fr"?"Utilisé pour : ":"Used in: ")+it.u[L];tip.hidden=false;
@@ -770,7 +770,11 @@ document.addEventListener("click",e=>{const f=e.target.closest("[data-c]");if(f)
  const twp=e.target.closest("[data-twp]");if(twp){twSel=+twp.dataset.twp;renderModal(openId);return}
  const sfp=e.target.closest("[data-sfp]");if(sfp){sfPar=sfp.dataset.sfp;renderModal(openId);return}
  });
-function renderAll(){renderStatic();renderEdu();renderFilters();renderGrid();renderExp();document.querySelectorAll(".kbar").forEach(b=>kio.observe(b));renderSkills();icons()}
+function hlSchools(){const re=/(École Centrale de Lyon|École des Mines de Saint-Étienne|Mines Saint-Étienne|University of Engineering and Technology Peshawar|UET Peshawar|\bENISE\b|\bEMSE\b)/g;
+ const w=document.createTreeWalker(document.querySelector("main")||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(".school,script,style,title,button,nav"))return NodeFilter.FILTER_REJECT;re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ for(const n of list){const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,_g,i)=>{f.append(n.nodeValue.slice(last,i));const sp=document.createElement("span");sp.className="school";sp.textContent=m;f.append(sp);last=i+m.length;return m});f.append(n.nodeValue.slice(last));n.replaceWith(f)}}
+function renderAll(){renderStatic();renderEdu();renderFilters();renderGrid();renderExp();document.querySelectorAll(".kbar").forEach(b=>kio.observe(b));renderSkills();icons();hlSchools()}
 function setLang(l){L=l;try{localStorage.setItem("lang",l)}catch(e){}renderAll();ci=0;del=false;clearTimeout(tmr);type();if(openId)renderModal(openId)}
 $("#b-en").addEventListener("click",()=>setLang("en"));$("#b-fr").addEventListener("click",()=>setLang("fr"));
 renderAll();type();
