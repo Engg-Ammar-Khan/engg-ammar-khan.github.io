@@ -119,7 +119,8 @@ input[type=range]{width:100%;accent-color:var(--hot);height:28px}
 <body class="grid-bg">
 <div id="bgfx" aria-hidden="true">
  
- <div data-scene="grains"></div>
+ <div data-scene="profile"></div>
+  <div data-scene="grains"></div>
  <div data-scene="blueprint"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
   <g transform="translate(640 90)">
    <polygon points="80,260 300,140 440,250 220,370"/><polygon points="80,260 220,370 220,400 80,290"/><polygon points="220,370 440,250 440,280 220,400"/>
@@ -306,9 +307,11 @@ input[type=range]{width:100%;accent-color:var(--hot);height:28px}
         <h4 class="disp font-bold mt-6 mb-3" data-i="courses_t">Core courses</h4>
         <div class="grid sm:grid-cols-2 gap-2" id="courses"></div>
         <h4 class="disp font-bold mt-6 mb-3" data-i="research_now">Ongoing research</h4>
-        <div class="flex items-start gap-3 rounded-xl p-4" style="background:linear-gradient(90deg,rgba(255,159,67,.10),rgba(255,159,67,.06),rgba(255,159,67,.10));border:1px solid rgba(255,159,67,.35)">
+        <div class="flex items-start gap-3 rounded-xl p-4" id="rn-card" style="background:linear-gradient(90deg,rgba(255,159,67,.10),rgba(255,159,67,.06),rgba(255,159,67,.10));border:1px solid rgba(255,159,67,.35)">
           <i data-lucide="microscope" class="w-6 h-6 flex-none mt-0.5" style="color:var(--hot)"></i>
-          <span><b data-i="rn_title">Exploring the limits of 3D microscopes for the characterisation of surface topographies</b><br><span class="text-sm" style="color:var(--mute)" data-i="rn_sub">Preparatory research project · LTDS (Centrale Lyon – ENISE)</span>
+          <span class="flex-1 min-w-0"><b data-i="rn_title">Exploring the limits of 3D microscopes for the characterisation of surface topographies</b><br><span class="text-sm" style="color:var(--mute)" data-i="rn_sub">Preparatory research project · LTDS (Centrale Lyon – ENISE)</span>
+            <canvas id="rn-anim" aria-hidden="true" style="display:block;width:100%;height:170px;margin-top:12px;border-radius:10px;background:rgba(15,17,21,.55);border:1px solid rgba(255,159,67,.2)"></canvas>
+            <span class="block text-xs mt-1.5" style="color:var(--mute)" data-i="rn_ill">Illustration: a simulated rough surface and the roughness profile extracted along the scan line.</span>
           </span>
           
         </div>
@@ -429,7 +432,7 @@ avail:"Available from February 2027 • 6-month M2 internship • Mobility: Fran
 role:"MSc (Mechanics) Sustainable Manufacturing and Advanced Technologies (SMAT) — M2",type_pre:"Ready to contribute to ",
 pitch:"M2 student in Sustainable Manufacturing and Advanced Technologies, working where processes meet materials: machining and tool wear, additive manufacturing, weld metallurgy, tribology, surface metrology and composite materials. Looking for a 6-month end-of-studies internship in manufacturing and materials R&D.",
 edu_t:"Education",current:"Current",msc_t:"MSc (Mechanics) Sustainable Manufacturing and Advanced Technologies (M1 → M2)",courses_t:"Core courses",research_now:"Ongoing research",
-rn_title:"Exploring the limits of 3D microscopes for the characterisation of surface topographies",rn_sub:"Preparatory research project · LTDS (Centrale Lyon – ENISE)",
+rn_title:"Exploring the limits of 3D microscopes for the characterisation of surface topographies",rn_sub:"Preparatory research project · LTDS (Centrale Lyon – ENISE)",rn_ill:"Illustration: a simulated rough surface and the roughness profile extracted along the scan line.",
 be_t:"BE Industrial & Manufacturing Engineering",be_o:"University of Engineering and Technology Peshawar (Jalozai campus) · Washington Accord accredited",
 fyp_l:"Final-year project:",fyp_t:"Enhancement of overall equipment effectiveness through predictive maintenance of machines (2024).",proj_t:"Research & academic projects",proj_p:"Machining, surfaces, metallurgy and materials: what I did in each project.",
 f_all:"All",f_mach:"Machining & wear",f_surf:"Surfaces & characterisation",f_mat:"Materials & processes",
@@ -445,7 +448,7 @@ avail:"Disponible dès février 2027 • Stage M2 de 6 mois • Mobilité : Fran
 role:"Master (Mécanique) Sustainable Manufacturing and Advanced Technologies (SMAT) — M2",type_pre:"Prêt à contribuer à ",
 pitch:"Étudiant en M2 Sustainable Manufacturing and Advanced Technologies, je travaille à la rencontre des procédés et des matériaux : usinage et usure d'outil, fabrication additive, métallurgie du soudage, tribologie, métrologie des surfaces et matériaux composites. Je recherche un stage de fin d'études de 6 mois en R&D procédés et matériaux.",
 edu_t:"Formation",current:"En cours",msc_t:"Master (Mécanique) Sustainable Manufacturing and Advanced Technologies (M1 → M2)",courses_t:"Enseignements principaux",research_now:"Recherche en cours",
-rn_title:"Limites des microscopes 3D pour la caractérisation des topographies de surface",rn_sub:"Projet de recherche préparatoire · LTDS (Centrale Lyon – ENISE)",
+rn_title:"Limites des microscopes 3D pour la caractérisation des topographies de surface",rn_sub:"Projet de recherche préparatoire · LTDS (Centrale Lyon – ENISE)",rn_ill:"Illustration : une surface rugueuse simulée et le profil de rugosité extrait le long de la ligne de balayage.",
 be_t:"Diplôme d'ingénieur (BE) en génie industriel et de production",be_o:"University of Engineering and Technology Peshawar (campus de Jalozai) · accrédité Washington Accord",
 fyp_l:"Projet de fin d'études :",fyp_t:"Amélioration du TRS par la maintenance prédictive des machines (2024).",proj_t:"Projets de recherche & académiques",proj_p:"Usinage, surfaces, métallurgie et matériaux : ce que j'ai fait dans chaque projet.",
 f_all:"Tous",f_mach:"Usinage & usure",f_surf:"Surfaces & caractérisation",f_mat:"Matériaux & procédés",
@@ -774,7 +777,32 @@ renderAll();type();
 if(reduce)document.querySelectorAll("#tiles svg").forEach(v=>{try{v.pauseAnimations()}catch(e){}});
 }
 </script>
-<script src="bg.js"></script>
-<script>{const C={en:{grains:"Background: ferrite grains nucleating and growing (Johnson–Mehl)",blueprint:"Background: insert · multi-pass weld · femoral head",fem:"Background: my Abaqus models — chip formation & frictional heating",spray:"Background: cold-spray particles building a coating"},fr:{grains:"Fond : germination et croissance de grains de ferrite (Johnson–Mehl)",blueprint:"Fond : plaquette · soudure multipasse · tête fémorale",fem:"Fond : mes modèles Abaqus — formation du copeau et échauffement",spray:"Fond : particules cold spray formant un revêtement"}};const cap=document.getElementById("bgcap");const upd=()=>{const on=document.querySelector("#bgfx>div.on");if(!on)return;const l=document.documentElement.lang==="fr"?"fr":"en";cap.textContent=C[l][on.dataset.scene]||"";cap.style.opacity=1;clearTimeout(cap._t);cap._t=setTimeout(()=>cap.style.opacity=0,4500)};setTimeout(upd,1500);new MutationObserver(upd).observe(document.getElementById("bgfx"),{subtree:true,attributes:true,attributeFilter:["class"]});new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}</script>
+<script src="bg-bg.js"></script>
+<script>{const C={en:{profile:"Background: simulated roughness profiles — turned vs superfinished",grains:"Background: ferrite grains nucleating and growing (Johnson–Mehl)",blueprint:"Background: insert · multi-pass weld · femoral head",fem:"Background: my Abaqus models — chip formation & frictional heating",spray:"Background: cold-spray particles building a coating"},fr:{profile:"Fond : profils de rugosité simulés — tourné vs superfini",grains:"Fond : germination et croissance de grains de ferrite (Johnson–Mehl)",blueprint:"Fond : plaquette · soudure multipasse · tête fémorale",fem:"Fond : mes modèles Abaqus — formation du copeau et échauffement",spray:"Fond : particules cold spray formant un revêtement"}};const cap=document.getElementById("bgcap");const upd=()=>{const on=document.querySelector("#bgfx>div.on");if(!on)return;const l=document.documentElement.lang==="fr"?"fr":"en";cap.textContent=C[l][on.dataset.scene]||"";cap.style.opacity=1;clearTimeout(cap._t);cap._t=setTimeout(()=>cap.style.opacity=0,4500)};setTimeout(upd,1500);new MutationObserver(upd).observe(document.getElementById("bgfx"),{subtree:true,attributes:true,attributeFilter:["class"]});new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}</script>
+<script>
+/* Ongoing-research card: simulated rough surface + extracted profile (illustration, no measured data) */
+(function(){const cv=document.getElementById("rn-anim");if(!cv)return;const g=cv.getContext("2d");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const NX=64,NY=28;let W,H,dpr,on=true,Z;
+function build(){Z=[];const k=[];for(let i=0;i<14;i++)k.push([Math.random()*.9+.15,Math.random()*.9+.15,Math.random()*6.28,(Math.random()*.8+.2)/(i*.35+1)]);
+ for(let y=0;y<NY;y++){const r=[];for(let x=0;x<NX;x++){let z=.55*Math.sin(x*.62);for(const[a,b,p,m]of k)z+=m*Math.sin(x*a+y*b+p);r.push(z+(Math.random()-.5)*.25)}Z.push(r)}}
+function size(){dpr=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+const col=z=>{const t=Math.max(0,Math.min(1,(z+2.2)/4.4));return`rgb(${Math.round(30+225*t)},${Math.round(60+100*t)},${Math.round(120-50*t)})`};
+function draw(now){g.clearRect(0,0,W,H);const wide=W>460,sw=wide?W*.56:W,sh=wide?H:H*.55;
+ const cx=12,cy=sh*.36,dx=(sw-40)/(NX+NY*.55),dy=(sh*.55)/NY,zs=sh*.07,row=Math.floor(((reduce?.5:(now/5200)%1))*NY);
+ const P=(x,y,z)=>[cx+x*dx+y*dx*.55,cy+y*dy-z*zs];
+ for(let y=0;y<NY-1;y++)for(let x=0;x<NX-1;x++){const z=(Z[y][x]+Z[y][x+1]+Z[y+1][x]+Z[y+1][x+1])/4,a=P(x,y,Z[y][x]),b=P(x+1,y,Z[y][x+1]),c=P(x+1,y+1,Z[y+1][x+1]),d=P(x,y+1,Z[y+1][x]);
+  g.fillStyle=col(z);g.globalAlpha=y===row?1:.78;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.lineTo(...d);g.closePath();g.fill()}
+ g.globalAlpha=1;g.strokeStyle="#fff";g.lineWidth=1.6;g.shadowColor="#ff9f43";g.shadowBlur=8;g.beginPath();for(let x=0;x<NX;x++){const p=P(x,row,Z[row][x]+.08);x?g.lineTo(...p):g.moveTo(...p)}g.stroke();g.shadowBlur=0;
+ const px=wide?sw+14:12,pw=wide?W-sw-26:W-24,py=wide?H*.18:sh+10,ph=wide?H*.64:H-sh-22,r=Z[row],m=r.reduce((a,b)=>a+b,0)/NX,ra=r.reduce((a,b)=>a+Math.abs(b-m),0)/NX,X=i=>px+i/(NX-1)*pw,Y=z=>py+ph/2-(z-m)/2.6*(ph/2);
+ g.strokeStyle="rgba(255,159,67,.45)";g.setLineDash([4,4]);g.beginPath();g.moveTo(px,Y(m));g.lineTo(px+pw,Y(m));g.stroke();g.setLineDash([]);
+ g.fillStyle="rgba(125,211,252,.18)";g.beginPath();g.moveTo(X(0),Y(m));r.forEach((z,i)=>g.lineTo(X(i),Y(z)));g.lineTo(X(NX-1),Y(m));g.closePath();g.fill();
+ g.strokeStyle="#7dd3fc";g.lineWidth=1.8;g.beginPath();r.forEach((z,i)=>i?g.lineTo(X(i),Y(z)):g.moveTo(X(i),Y(z)));g.stroke();
+ g.fillStyle="#a8a29e";g.font="11px 'JetBrains Mono',monospace";g.fillText(document.documentElement.lang==="fr"?"profil extrait · ligne moyenne":"extracted profile · mean line",px,py-6);
+ g.fillStyle="#ffb766";g.fillText("Ra ≈ mean |z − z̄|",px,py+ph+14);
+ if(on&&!reduce)requestAnimationFrame(draw)}
+build();size();addEventListener("resize",()=>{size();if(reduce)draw(0)});
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(draw)}on=v}).observe(cv);
+requestAnimationFrame(draw)})();
+</script>
 </body>
 </html>
